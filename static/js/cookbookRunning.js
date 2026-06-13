@@ -667,6 +667,7 @@ function _stripStateSecrets(state) {
   if (safe.env && typeof safe.env === 'object') {
     const { hfToken, ...env } = safe.env;
     if (hfToken) env.hfToken = hfToken;
+    delete env.hostPlatform;
     safe.env = env;
   }
   if (Array.isArray(safe.tasks)) safe.tasks = safe.tasks.map(_stripTaskSecrets);
