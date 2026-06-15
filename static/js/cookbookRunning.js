@@ -1522,7 +1522,7 @@ export async function _launchServeTask(shortName, repo, cmd, fields, hostOverrid
   const _host = (hostOverride !== undefined) ? (hostOverride || '') : (_envState.remoteHost || '');
   const _hsrv = _serverByVal(_envState.remoteServerKey || _host)
     || _envState.servers.find(s => s.host === _host) || {};
-  const _hplatform = _host ? (_hsrv.platform || '') : (_envState.platform || '');
+  const _hplatform = _host ? (_hsrv.platform || '') : (_envState.hostPlatform || '');
 
   // Replace any serve already targeting this same host:port — you can't run two
   // servers on one port, so re-serving (or retrying) should stop & remove the
